@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+backend/.env
+
+# Database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Uploaded files
+uploads/products/*
+!uploads/products/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.pytest_cache/
