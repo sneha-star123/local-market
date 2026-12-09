@@ -17,9 +17,9 @@ database/*.db
 database/*.sqlite
 database/*.sqlite3
 
-# Uploaded files
-uploads/products/*
-!uploads/products/.gitkeep
+# Keep product images in GitHub
+!uploads/products/
+!uploads/products/**
 
 # IDE & OS
 .vscode/
