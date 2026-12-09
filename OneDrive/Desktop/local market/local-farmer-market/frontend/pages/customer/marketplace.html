@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Marketplace - Local Farmer Market</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="marketplace">
+  <div id="toast-container"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand-logo"><img src="/images/logo.png" alt="Logo"><span>Local Farmer Market</span></a>
+      <button class="nav-toggle" id="nav-toggle-btn">☰</button>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/pages/customer/marketplace.html" class="active">Marketplace</a></li>
+        <li><a href="/pages/price-comparison.html">Price Insights</a></li>
+        <li><a href="/pages/customer/dashboard.html">My Dashboard</a></li>
+        <li><a href="/pages/customer/orders.html">My Orders</a></li>
+        <li><a href="/pages/customer/tracking.html">Track Order</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/pages/customer/cart.html" class="cart-link">🛒 Cart <span class="cart-badge" id="nav-cart-count">0</span></a>
+        <a href="/pages/auth/customer-login.html" class="btn btn-secondary btn-sm" id="market-auth-link">Customer Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 36px 20px 60px;">
+    <div style="margin-bottom: 24px;">
+      <span class="section-tag">Fresh Direct From Farms</span>
+      <h1 style="font-size:2rem;margin-top:6px;">Agricultural Marketplace</h1>
+      <p class="text-muted">Search, compare, and order fresh local produce directly from verified farmers.</p>
+    </div>
+
+    <form class="marketplace-filters" id="marketplace-filter-form">
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="mkt-search">Search Products or Farms</label>
+        <input type="text" id="mkt-search" class="form-control" placeholder="e.g. Tomatoes, Honey, Spinach...">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="mkt-category">Category</label>
+        <select id="mkt-category" class="form-control"><option value="">All Categories</option></select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="mkt-min-price">Min Price ($)</label>
+        <input type="number" step="0.01" id="mkt-min-price" class="form-control" placeholder="0">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="mkt-max-price">Max Price ($)</label>
+        <input type="number" step="0.01" id="mkt-max-price" class="form-control" placeholder="50">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="mkt-sort">Sort By</label>
+        <select id="mkt-sort" class="form-control">
+          <option value="newest">Newest Harvests</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="name_asc">Name: A–Z</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Apply Filters</button>
+    </form>
+
+    <div class="products-grid" id="marketplace-products-grid">
+      <div class="card"><p class="text-muted">Loading marketplace products...</p></div>
+    </div>
+
+    <section style="margin-top: 52px;">
+      <div class="card">
+        <div class="card-title">
+          <span>✨ AI Recommended Products For You</span>
+          <span class="badge badge-success">Gemini AI</span>
+        </div>
+        <p class="text-muted" id="mkt-rec-reason" style="margin-bottom:16px;"></p>
+        <div class="products-grid" id="marketplace-rec-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="/js/predictions.js"></script>
+</body>
+</html>

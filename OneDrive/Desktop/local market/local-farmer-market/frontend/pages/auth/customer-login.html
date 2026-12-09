@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login - Local Farmer Market</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="auth-page">
+  <div id="toast-container"></div>
+  <header class="auth-topbar">
+    <a href="/index.html" class="brand-logo" style="display:flex;align-items:center;gap:10px;font-weight:800;">
+      <img src="/images/logo.png" alt="Logo" style="width:38px;height:38px;border-radius:50%;">
+      <span>Local Farmer Market</span>
+    </a>
+    <a href="/index.html" class="btn btn-secondary btn-sm">← Back to Home</a>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-role-pill">Customer Portal</span>
+        <h1>Customer Login</h1>
+        <p>Sign in to shop fresh produce, manage your cart, and track farm deliveries.</p>
+      </div>
+      <div id="auth-alert"></div>
+      <form id="login-form" data-role="customer">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="customer@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In as Customer</button>
+      </form>
+      <div class="auth-footer-links">
+        <a href="/pages/auth/forgot-password.html">Forgot Password?</a>
+        <span>New shopper? <a href="/pages/auth/customer-register.html">Create an account</a></span>
+        <div>
+          <a href="/pages/auth/farmer-login.html">Farmer Login</a> ·
+          <a href="/pages/auth/admin-login.html">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

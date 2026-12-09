@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Farmer Market and Information System</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand-logo">
+        <img src="/images/logo.png" alt="Local Farmer Market Logo">
+        <span>Local Farmer Market</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle Navigation">☰</button>
+
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="/index.html" class="active">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="/pages/customer/marketplace.html">Marketplace</a></li>
+        <li><a href="/pages/price-comparison.html">Price Insights</a></li>
+        <li><a href="#featured-products">Products</a></li>
+        <li><a href="#farmers">Farmers</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="/pages/auth/admin-login.html">Admin Login</a></li>
+        <li><a href="/pages/auth/farmer-login.html">Farmer Login</a></li>
+        <li><a href="/pages/auth/customer-login.html">Customer Login</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="dropdown">
+          <button type="button" class="btn btn-primary btn-sm">Register ▾</button>
+          <div class="dropdown-menu">
+            <a href="/pages/auth/customer-register.html">Register as Customer</a>
+            <a href="/pages/auth/farmer-register.html">Register as Farmer</a>
+          </div>
+        </div>
+        <a href="/pages/customer/cart.html" class="cart-link" title="Shopping Cart">
+          🛒 <span>Cart</span> <span class="cart-badge" id="nav-cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-pill">🌱 Farm-to-Table Digital Marketplace</span>
+        <h1>Connecting Local Farmers with Customers</h1>
+        <p>
+          Buy freshly harvested vegetables, orchard fruits, organic grains, pulses, and farm-made
+          essentials directly from verified local growers — powered by smart AI price and demand insights.
+        </p>
+        <div class="hero-cta-group">
+          <a href="/pages/customer/marketplace.html" class="btn btn-accent btn-lg">Explore Marketplace</a>
+          <a href="/pages/auth/farmer-register.html" class="btn btn-secondary btn-lg">Join as Farmer</a>
+          <a href="#featured-products" class="btn btn-primary btn-lg">Shop Now</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <strong>100% Direct</strong>
+            <span>Farm-to-Home Supply</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>Gemini AI</strong>
+            <span>Smart Price &amp; Demand Tools</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>Live Tracking</strong>
+            <span>From Harvest to Doorstep</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section class="home-section bg-white-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <img src="/images/farmer.svg" alt="Local Farmer Illustration">
+          <h3>Fresh From Our Fields to Your Table</h3>
+          <p class="text-muted">Supporting sustainable local agriculture and fair farmer incomes.</p>
+        </div>
+        <div>
+          <span class="section-tag">About Us</span>
+          <h2>Empowering Local Agriculture Through Direct Connections</h2>
+          <p style="margin: 14px 0; color: var(--text-muted);">
+            The <strong>Local Farmer Market and Information System</strong> bridges the gap between hardworking regional farmers
+            and households seeking fresh, traceable, chemical-conscious agricultural produce. By eliminating unnecessary middlemen,
+            farmers earn fair market value while customers enjoy lower prices and superior freshness.
+          </p>
+          <p style="color: var(--text-muted);">
+            Our platform combines an intuitive online marketplace with real-time order tracking and Google Gemini AI intelligence
+            for pricing, demand forecasting, and personalized shopping recommendations.
+          </p>
+          <div class="about-highlights">
+            <div class="about-highlight-box">
+              <h4>For Farmers</h4>
+              <p>Direct retail access, inventory control, order fulfillment, and AI price &amp; demand forecasting.</p>
+            </div>
+            <div class="about-highlight-box">
+              <h4>For Customers</h4>
+              <p>Verified local produce, transparent farm details, easy cart checkout, and real-time delivery tracking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Categories Section -->
+  <section class="home-section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Browse By Category</span>
+        <h2>Featured Agricultural Categories</h2>
+        <p>Explore farm-fresh produce across six curated agricultural categories.</p>
+      </div>
+      <div class="category-grid" id="home-categories-grid">
+        <div class="card"><p class="text-muted">Loading categories...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="home-section bg-white-section" id="featured-products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Fresh Harvests</span>
+        <h2>Featured Farm Products</h2>
+        <p>Handpicked seasonal harvests available directly from verified local farms.</p>
+      </div>
+      <div class="products-grid" id="home-products-grid">
+        <div class="card"><p class="text-muted">Loading featured products...</p></div>
+      </div>
+      <div style="text-align: center; margin-top: 34px;">
+        <a href="/pages/customer/marketplace.html" class="btn btn-primary btn-lg">View All Marketplace Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="home-section" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Choose Us</span>
+        <h2>Built For Trust, Freshness, and Transparency</h2>
+        <p>Everything needed for a reliable farm-to-consumer digital marketplace.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">🤝</div>
+          <h4>Direct Connection with Farmers</h4>
+          <p class="text-muted">Know exactly which local farm grew your food and buy directly from the source.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🥬</div>
+          <h4>Fresh Agricultural Products</h4>
+          <p class="text-muted">Harvested on demand for maximum nutrition, flavor, and shelf life.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">💰</div>
+          <h4>Affordable Prices</h4>
+          <p class="text-muted">Zero middleman markups keep food affordable for families and profitable for growers.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🛒</div>
+          <h4>Easy Online Ordering</h4>
+          <p class="text-muted">Seamless search, category filters, smart cart, and fast order placement.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">📋</div>
+          <h4>Transparent Product Info</h4>
+          <p class="text-muted">Clear units, live stock levels, farm locations, and delivery status updates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="home-section bg-white-section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Workflow</span>
+        <h2>How It Works</h2>
+        <p>Seven simple steps connecting local farms directly to your kitchen.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Farmers Register</h4>
+          <p>Growers create an account and submit farm details for admin verification.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Upload Products</h4>
+          <p>Approved farmers list fresh crops with photos, stock, units, and AI-guided pricing.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Browse Products</h4>
+          <p>Customers search, compare prices, filter categories, and inspect farm details.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Add to Cart</h4>
+          <p>Shoppers select desired quantities and build their farm basket in one click.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <h4>Place Orders</h4>
+          <p>Customers confirm shipping details and submit secure orders with unique IDs.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">6</div>
+          <h4>Process Orders</h4>
+          <p>Farmers confirm, pack fresh produce, and update order fulfillment stages.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">7</div>
+          <h4>Track Deliveries</h4>
+          <p>Customers monitor live delivery progress from farm dispatch to doorstep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Farmer & Customer Benefits Section -->
+  <section class="home-section" id="benefits">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Platform Advantages</span>
+        <h2>Designed For Both Farmers &amp; Customers</h2>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-panel farmer-panel">
+          <h3>🌾 Farmer Benefits</h3>
+          <p class="text-muted">Grow your agribusiness with digital tools and AI-powered intelligence.</p>
+          <ul class="benefit-list">
+            <li>Direct selling opportunities with fair retail margins</li>
+            <li>Better market access across local communities</li>
+            <li>Simple product management with stock &amp; image controls</li>
+            <li>Streamlined order management and status tracking</li>
+            <li>AI price and demand predictions powered by Google Gemini</li>
+          </ul>
+          <a href="/pages/auth/farmer-register.html" class="btn btn-primary">Register Your Farm →</a>
+        </div>
+
+        <div class="benefit-panel customer-panel">
+          <h3>🧺 Customer Benefits</h3>
+          <p class="text-muted">Shop fresher, healthier, and smarter from farms near you.</p>
+          <ul class="benefit-list">
+            <li>Fresh agricultural products harvested locally</li>
+            <li>Easy shopping with smart search &amp; category filters</li>
+            <li>Transparent product comparisons across local farms</li>
+            <li>Secure ordering with real-time stock checks</li>
+            <li>End-to-end order tracking and AI product recommendations</li>
+          </ul>
+          <a href="/pages/auth/customer-register.html" class="btn btn-accent">Create Customer Account →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Local Farmers Section -->
+  <section class="home-section bg-white-section" id="farmers">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Growers</span>
+        <h2>Meet Our Verified Local Farmers</h2>
+        <p>Trusted regional farms supplying fresh, quality-checked agricultural produce.</p>
+      </div>
+      <div class="farmers-grid" id="home-farmers-grid">
+        <div class="card"><p class="text-muted">Loading local farmers...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us Section -->
+  <section class="home-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2>Contact Us</h2>
+        <p>Have questions about orders, farmer onboarding, or bulk produce? Send us a message.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>Local Farmer Market Support</h3>
+          <p style="opacity: 0.9;">Our support team assists farmers and customers every day with onboarding, order updates, and market partnerships.</p>
+          <div class="contact-info-item">
+            <strong>📍 Market Office</strong>
+            <p>100 Market Plaza, Greenfield, CA 95001</p>
+          </div>
+          <div class="contact-info-item">
+            <strong>📧 Email Support</strong>
+            <p>support@localfarmermarket.com</p>
+          </div>
+          <div class="contact-info-item">
+            <strong>📞 Phone Helpline</strong>
+            <p>+1-555-0140 (Mon–Sat, 7 AM – 7 PM)</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="contact-alert"></div>
+          <form id="contact-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="Jane Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" class="form-control" placeholder="jane@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <input type="text" id="contact-subject" class="form-control" placeholder="Product inquiry or partnership" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" class="form-control" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" id="contact-submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="/images/logo.png" alt="Logo">
+            <span>Local Farmer Market</span>
+          </div>
+          <p style="font-size: 0.9rem; color: #cbe2cd;">
+            A modern full-stack agricultural marketplace connecting local farmers directly with customers
+            for fresher food, fairer prices, and smarter farming insights.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Navigation</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="/pages/customer/marketplace.html">Marketplace</a></li>
+            <li><a href="#featured-products">Featured Products</a></li>
+            <li><a href="#farmers">Our Farmers</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Portals &amp; Accounts</h4>
+          <ul>
+            <li><a href="/pages/auth/customer-login.html">Customer Login</a></li>
+            <li><a href="/pages/auth/customer-register.html">Customer Registration</a></li>
+            <li><a href="/pages/auth/farmer-login.html">Farmer Login</a></li>
+            <li><a href="/pages/auth/farmer-register.html">Farmer Registration</a></li>
+            <li><a href="/pages/auth/admin-login.html">Admin Login</a></li>
+            <li><a href="/pages/auth/forgot-password.html">Forgot Password</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Information</h4>
+          <ul>
+            <li>100 Market Plaza, Greenfield</li>
+            <li>Email: support@localfarmermarket.com</li>
+            <li>Phone: +1-555-0140</li>
+            <li>Hours: Mon–Sat 7:00 AM – 7:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Local Farmer Market and Information System. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Direct Farmer-to-Customer Message Modal -->
+  <div class="modal-backdrop" id="direct-farmer-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="mb-0" style="font-size:1.15rem;">💬 Connect Directly With Farmer</h3>
+          <small class="text-muted" id="dfm-farm-title">Local Farm</small>
+        </div>
+        <button type="button" class="modal-close" onclick="closeDirectFarmerModal()">✕</button>
+      </div>
+      <div id="dfm-alert"></div>
+      <form id="direct-farmer-form">
+        <input type="hidden" id="dfm-farmer-id">
+        <input type="hidden" id="dfm-product-id">
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label for="dfm-name" class="form-label fw-semibold">Your Name</label>
+            <input type="text" id="dfm-name" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label for="dfm-email" class="form-label fw-semibold">Email</label>
+            <input type="email" id="dfm-email" class="form-control" required>
+          </div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-5">
+            <label for="dfm-phone" class="form-label fw-semibold">Phone (Optional)</label>
+            <input type="text" id="dfm-phone" class="form-control" placeholder="+1-555-0201">
+          </div>
+          <div class="col-md-7">
+            <label for="dfm-subject" class="form-label fw-semibold">Subject</label>
+            <input type="text" id="dfm-subject" class="form-control" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="dfm-message" class="form-label fw-semibold">Message to Farmer</label>
+          <textarea id="dfm-message" class="form-control" rows="3" placeholder="Ask about harvest freshness, bulk pricing, or direct farm pickup..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100" id="dfm-submit-btn">Send Direct Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/messages.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Products - Admin Panel</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="admin-products">
+  <div id="toast-container"></div>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-brand"><img src="/images/logo.png" alt="Logo"><div class="sidebar-brand-text"><strong>Local Farmer Market</strong><span>Admin Panel</span></div></div>
+      <nav class="sidebar-nav">
+        <a href="/pages/admin/dashboard.html">📊 Dashboard</a>
+        <a href="/pages/admin/approvals.html">✅ Farmer Approvals</a>
+        <a href="/pages/admin/farmers.html">🌾 Manage Farmers</a>
+        <a href="/pages/admin/customers.html">👥 Manage Customers</a>
+        <a href="/pages/admin/products.html" class="active">🥬 Manage Products</a>
+        <a href="/pages/admin/categories.html">🏷️ Manage Categories</a>
+        <a href="/pages/admin/orders.html">📦 Manage Orders</a>
+        <a href="/pages/admin/deliveries.html">🚚 Manage Deliveries</a>
+        <a href="/pages/admin/reports.html">📈 Reports &amp; Analytics</a>
+        <a href="/pages/price-comparison.html">📊 Price Comparison</a>
+        <a href="/pages/admin/profile.html">👤 Admin Profile</a>
+        <a href="/pages/admin/settings.html">⚙️ Settings</a>
+      </nav>
+      <div class="sidebar-footer"><button type="button" data-logout-btn style="width:100%;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;border:none;cursor:pointer;font-weight:600;">🚪 Logout</button></div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle-btn">☰</button><h2>Manage Products</h2></div>
+        <div class="topbar-right"><div class="user-chip" id="topbar-user-name">Admin</div></div>
+      </header>
+      <main class="dashboard-content">
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input type="text" id="admin-product-search" class="form-control" style="width:240px;" placeholder="Search products...">
+              <button type="button" class="btn btn-secondary btn-sm" id="admin-product-search-btn">Search</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="open-add-product-modal">+ Add Product</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Product</th><th>Category</th><th>Farm</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="product-modal-title">Add Product</h3>
+        <button type="button" class="modal-close" id="close-product-modal">&times;</button>
+      </div>
+      <form id="admin-product-form">
+        <input type="hidden" id="mp-id">
+        <div class="form-group">
+          <label for="mp-farmer">Farmer</label>
+          <select id="mp-farmer" class="form-control" required></select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="mp-name">Product Name</label>
+            <input type="text" id="mp-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="mp-category">Category</label>
+            <select id="mp-category" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="mp-price">Price ($)</label>
+            <input type="number" step="0.01" id="mp-price" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="mp-quantity">Quantity</label>
+            <input type="number" step="0.1" id="mp-quantity" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="mp-unit">Unit</label>
+            <input type="text" id="mp-unit" class="form-control" value="kg" required>
+          </div>
+          <div class="form-group">
+            <label for="mp-status">Availability</label>
+            <select id="mp-status" class="form-control">
+              <option value="available">Available</option>
+              <option value="out_of_stock">Out of Stock</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mp-image-url">Image URL (or upload file below)</label>
+          <input type="text" id="mp-image-url" class="form-control" value="/images/products/default-product.svg">
+        </div>
+        <div class="form-group">
+          <label for="mp-image-file">Upload Image (Optional)</label>
+          <input type="file" id="mp-image-file" class="form-control" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label for="mp-desc">Description</label>
+          <textarea id="mp-desc" class="form-control" required></textarea>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="mp-featured"> Feature on Home Page</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

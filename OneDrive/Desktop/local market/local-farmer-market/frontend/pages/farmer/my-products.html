@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Products - Farmer Portal</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/farmer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="farmer-products">
+  <div id="toast-container"></div>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-brand"><img src="/images/logo.png" alt="Logo"><div class="sidebar-brand-text"><strong>Local Farmer Market</strong><span>Farmer Portal</span></div></div>
+      <nav class="sidebar-nav">
+        <a href="/pages/farmer/dashboard.html">🏡 Dashboard</a>
+        <a href="/pages/farmer/add-product.html">➕ Add Product &amp; AI</a>
+        <a href="/pages/farmer/my-products.html" class="active">🌾 My Products</a>
+        <a href="/pages/farmer/orders.html">📦 Customer Orders</a>
+        <a href="/pages/farmer/messages.html">💬 Customer Messages</a>
+        <a href="/pages/farmer/sales.html">💰 Sales &amp; AI Demand</a>
+        <a href="/pages/price-comparison.html">📊 Price Comparison</a>
+        <a href="/pages/farmer/profile.html">👤 Farmer Profile</a>
+      </nav>
+      <div class="sidebar-footer"><button type="button" data-logout-btn style="width:100%;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;border:none;cursor:pointer;font-weight:600;">🚪 Logout</button></div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle-btn">☰</button><h2>My Products</h2></div>
+        <div class="topbar-right"><div class="user-chip" id="topbar-user-name">Farmer</div></div>
+      </header>
+      <main class="dashboard-content">
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input type="text" id="my-product-search" class="form-control" style="width:240px;" placeholder="Search your products...">
+              <button type="button" class="btn btn-secondary btn-sm" id="my-product-search-btn">Search</button>
+            </div>
+            <a href="/pages/farmer/add-product.html" class="btn btn-primary btn-sm">+ Add New Product</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Available</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="farmer-products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/farmer.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Local Farmer Market</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="product-details">
+  <div id="toast-container"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand-logo"><img src="/images/logo.png" alt="Logo"><span>Local Farmer Market</span></a>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/pages/customer/marketplace.html">Marketplace</a></li>
+        <li><a href="/pages/price-comparison.html">Price Insights</a></li>
+        <li><a href="/pages/customer/orders.html">My Orders</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/pages/customer/cart.html" class="cart-link">🛒 Cart <span class="cart-badge" id="nav-cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 36px 20px 60px;">
+    <a href="/pages/customer/marketplace.html" class="btn btn-secondary btn-sm" style="margin-bottom:18px;">← Back to Marketplace</a>
+
+    <div id="product-detail-container" class="product-detail-layout">
+      <p class="text-muted">Loading product details...</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>✨ Related &amp; Recommended Products</span></div>
+      <p class="text-muted" id="detail-rec-reason" style="margin-bottom:16px;"></p>
+      <div class="products-grid" id="detail-rec-grid"></div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="direct-farmer-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="mb-0" style="font-size:1.15rem;">💬 Connect Directly With Farmer</h3>
+          <small class="text-muted" id="dfm-farm-title">Local Farm</small>
+        </div>
+        <button type="button" class="modal-close" onclick="closeDirectFarmerModal()">✕</button>
+      </div>
+      <div id="dfm-alert"></div>
+      <form id="direct-farmer-form">
+        <input type="hidden" id="dfm-farmer-id">
+        <input type="hidden" id="dfm-product-id">
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label for="dfm-name" class="form-label fw-semibold">Your Name</label>
+            <input type="text" id="dfm-name" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label for="dfm-email" class="form-label fw-semibold">Email</label>
+            <input type="email" id="dfm-email" class="form-control" required>
+          </div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-5">
+            <label for="dfm-phone" class="form-label fw-semibold">Phone (Optional)</label>
+            <input type="text" id="dfm-phone" class="form-control" placeholder="+1-555-0201">
+          </div>
+          <div class="col-md-7">
+            <label for="dfm-subject" class="form-label fw-semibold">Subject</label>
+            <input type="text" id="dfm-subject" class="form-control" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="dfm-message" class="form-label fw-semibold">Message to Farmer</label>
+          <textarea id="dfm-message" class="form-control" rows="3" placeholder="Ask about harvest freshness, bulk pricing, or direct farm pickup..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100" id="dfm-submit-btn">Send Direct Message</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/messages.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="/js/predictions.js"></script>
+</body>
+</html>

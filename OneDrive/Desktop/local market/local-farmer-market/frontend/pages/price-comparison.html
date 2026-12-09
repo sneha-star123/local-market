@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Crop Price Prediction &amp; Comparison - Local Farmer Market</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/farmer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="price-comparison">
+  <div id="toast-container"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand-logo">
+        <img src="/images/logo.png" alt="Local Farmer Market Logo">
+        <span>Local Farmer Market</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle Navigation">☰</button>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/pages/customer/marketplace.html">Marketplace</a></li>
+        <li><a href="/pages/price-comparison.html" class="active">Price Insights</a></li>
+        <li><a href="/pages/customer/dashboard.html">Customer Panel</a></li>
+        <li><a href="/pages/farmer/dashboard.html">Farmer Panel</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/pages/customer/cart.html" class="cart-link" title="Shopping Cart">
+          🛒 <span>Cart</span> <span class="cart-badge" id="nav-cart-count">0</span>
+        </a>
+        <a href="/pages/auth/customer-login.html" class="btn btn-secondary btn-sm">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4 pb-5">
+    <div class="mb-4">
+      <span class="section-tag">AI Agricultural Intelligence</span>
+      <h1 class="mt-2 mb-1" style="font-size:2rem;">AI Crop Price Prediction &amp; Price Comparison</h1>
+      <p class="text-muted mb-0">Compare current local farm listing prices with AI-predicted optimal crop prices, and run live price forecasts for any agricultural crop.</p>
+    </div>
+
+    <!-- Summary KPI Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card h-100">
+          <div class="stat-label">Crops Analyzed</div>
+          <div class="stat-value" id="pc-total-crops">-</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card info h-100">
+          <div class="stat-label">Avg Current Market Price</div>
+          <div class="stat-value" id="pc-avg-current">-</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card accent h-100">
+          <div class="stat-label">Avg AI Predicted Price</div>
+          <div class="stat-value" id="pc-avg-predicted">-</div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card h-100">
+          <div class="stat-label">Avg Price Opportunity</div>
+          <div class="stat-value" id="pc-avg-variance">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Predictor + Visual Comparison Chart -->
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-lg-5">
+        <div class="ai-panel h-100">
+          <h3 class="mb-2">🤖 Live AI Crop Price Predictor</h3>
+          <p class="text-muted small mb-3">Predict a competitive market price for any crop and compare it immediately against the current market benchmark.</p>
+          <form id="public-price-predict-form">
+            <div class="mb-3">
+              <label for="pc-crop-name" class="form-label fw-semibold">Crop / Product Name</label>
+              <input type="text" id="pc-crop-name" class="form-control" placeholder="e.g. Organic Heirloom Tomatoes" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-7">
+                <label for="pc-crop-category" class="form-label fw-semibold">Category</label>
+                <select id="pc-crop-category" class="form-control">
+                  <option>Fresh Vegetables</option>
+                  <option>Fresh Fruits</option>
+                  <option>Grains</option>
+                  <option>Pulses</option>
+                  <option>Organic Products</option>
+                  <option>Other Agricultural Products</option>
+                </select>
+              </div>
+              <div class="col-5">
+                <label for="pc-crop-unit" class="form-label fw-semibold">Unit</label>
+                <select id="pc-crop-unit" class="form-control">
+                  <option value="kg">kg</option>
+                  <option value="lb">lb</option>
+                  <option value="bunch">bunch</option>
+                  <option value="pack">pack</option>
+                  <option value="jar">jar</option>
+                  <option value="dozen">dozen</option>
+                </select>
+              </div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-5">
+                <label for="pc-crop-qty" class="form-label fw-semibold">Harvest Qty</label>
+                <input type="number" id="pc-crop-qty" class="form-control" value="100" min="1" step="1" required>
+              </div>
+              <div class="col-7">
+                <label for="pc-crop-quality" class="form-label fw-semibold">Quality Grade</label>
+                <select id="pc-crop-quality" class="form-control">
+                  <option value="Certified Organic">Certified Organic</option>
+                  <option value="Fresh Farm Harvest">Fresh Farm Harvest</option>
+                  <option value="Premium Heirloom">Premium Heirloom</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Predict &amp; Compare Crop Price</button>
+          </form>
+          <div id="pc-predict-result" class="ai-result-box mt-3" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="card h-100">
+          <div class="card-title">
+            <span>📊 Current vs. AI-Predicted Crop Prices</span>
+            <div class="d-flex gap-3 small">
+              <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#558b2f;"></span> Current</span>
+              <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f9a825;"></span> AI Predicted</span>
+            </div>
+          </div>
+          <div id="pc-visual-chart" class="comparison-chart-list">
+            <p class="text-muted">Loading price comparison chart...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Detailed Comparison Table -->
+    <div class="card">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <h3 class="mb-0" style="font-size:1.2rem;">Detailed Crop Price Comparison Table</h3>
+        <form id="pc-filter-form" class="d-flex flex-wrap gap-2">
+          <input type="text" id="pc-search" class="form-control" style="width:210px;" placeholder="Search crop or farm...">
+          <select id="pc-filter-category" class="form-control" style="width:200px;">
+            <option value="">All Categories</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+        </form>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Crop / Product</th>
+              <th>Category</th>
+              <th>Farm</th>
+              <th>Current Price</th>
+              <th>Category Avg</th>
+              <th>AI Predicted Price</th>
+              <th>Variance</th>
+              <th>Market Outlook</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="pc-comparison-tbody">
+            <tr><td colspan="9" class="empty-state">Loading crop comparison data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/predictions.js"></script>
+</body>
+</html>

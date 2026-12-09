@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Profile - Farmer Portal</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/farmer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="farmer-profile">
+  <div id="toast-container"></div>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-brand"><img src="/images/logo.png" alt="Logo"><div class="sidebar-brand-text"><strong>Local Farmer Market</strong><span>Farmer Portal</span></div></div>
+      <nav class="sidebar-nav">
+        <a href="/pages/farmer/dashboard.html">🏡 Dashboard</a>
+        <a href="/pages/farmer/add-product.html">➕ Add Product &amp; AI</a>
+        <a href="/pages/farmer/my-products.html">🌾 My Products</a>
+        <a href="/pages/farmer/orders.html">📦 Customer Orders</a>
+        <a href="/pages/farmer/messages.html">💬 Customer Messages</a>
+        <a href="/pages/farmer/sales.html">💰 Sales &amp; AI Demand</a>
+        <a href="/pages/price-comparison.html">📊 Price Comparison</a>
+        <a href="/pages/farmer/profile.html" class="active">👤 Farmer Profile</a>
+      </nav>
+      <div class="sidebar-footer"><button type="button" data-logout-btn style="width:100%;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;border:none;cursor:pointer;font-weight:600;">🚪 Logout</button></div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle-btn">☰</button><h2>Farmer Profile</h2></div>
+        <div class="topbar-right"><div class="user-chip" id="topbar-user-name">Farmer</div></div>
+      </header>
+      <main class="dashboard-content">
+        <div class="card" style="max-width:740px;">
+          <h3 style="margin-bottom:16px;">Personal &amp; Farm Information</h3>
+          <form id="farmer-profile-form">
+            <div class="form-grid-2">
+              <div class="form-group"><label for="fp-name">Full Name</label><input type="text" id="fp-name" class="form-control" required></div>
+              <div class="form-group"><label for="fp-email">Email</label><input type="email" id="fp-email" class="form-control" disabled></div>
+              <div class="form-group"><label for="fp-phone">Phone</label><input type="text" id="fp-phone" class="form-control" required></div>
+              <div class="form-group"><label for="fp-farm-name">Farm Name</label><input type="text" id="fp-farm-name" class="form-control" required></div>
+              <div class="form-group"><label for="fp-location">Farm Location</label><input type="text" id="fp-location" class="form-control" required></div>
+              <div class="form-group"><label for="fp-size">Farm Size</label><input type="text" id="fp-size" class="form-control"></div>
+              <div class="form-group"><label for="fp-type">Farming Practice</label><input type="text" id="fp-type" class="form-control"></div>
+              <div class="form-group"><label for="fp-address">Address</label><input type="text" id="fp-address" class="form-control"></div>
+            </div>
+            <div class="form-group"><label for="fp-bio">Farm Bio</label><textarea id="fp-bio" class="form-control"></textarea></div>
+            <button type="submit" class="btn btn-primary">Save Farmer Profile</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/farmer.js"></script>
+</body>
+</html>

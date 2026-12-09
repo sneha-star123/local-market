@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direct Farmer Messages - Customer Portal</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="customer-messages">
+  <div id="toast-container"></div>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-brand"><img src="/images/logo.png" alt="Logo"><div class="sidebar-brand-text"><strong>Local Farmer Market</strong><span>Customer Portal</span></div></div>
+      <nav class="sidebar-nav">
+        <a href="/pages/customer/dashboard.html">🏡 Dashboard</a>
+        <a href="/pages/customer/marketplace.html">🛒 Marketplace</a>
+        <a href="/pages/price-comparison.html">📊 Price Insights</a>
+        <a href="/pages/customer/cart.html">🧺 Shopping Cart</a>
+        <a href="/pages/customer/orders.html">📦 My Orders</a>
+        <a href="/pages/customer/tracking.html">🚚 Order Tracking</a>
+        <a href="/pages/customer/messages.html" class="active">💬 Farmer Messages</a>
+        <a href="/pages/customer/profile.html">👤 My Profile</a>
+      </nav>
+      <div class="sidebar-footer"><button type="button" data-logout-btn style="width:100%;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;border:none;cursor:pointer;font-weight:600;">🚪 Logout</button></div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle-btn">☰</button><h2>Direct Farmer Connection</h2></div>
+        <div class="topbar-right">
+          <a href="/pages/customer/marketplace.html" class="btn btn-primary btn-sm">Browse Products</a>
+          <div class="user-chip" id="topbar-user-name">Customer</div>
+        </div>
+      </header>
+      <main class="dashboard-content">
+        <div class="row g-4">
+          <div class="col-12 col-lg-5">
+            <div class="card">
+              <h3 class="mb-2" style="font-size:1.15rem;">💬 Message a Local Farmer</h3>
+              <p class="text-muted small mb-3">Connect directly with verified regional growers for bulk orders, harvest schedules, or organic details.</p>
+              <div id="cust-msg-alert"></div>
+              <form id="customer-send-farmer-msg-form">
+                <div class="mb-3">
+                  <label for="cm-farmer-id" class="form-label fw-semibold">Select Verified Farm</label>
+                  <select id="cm-farmer-id" class="form-control" required></select>
+                </div>
+                <div class="mb-3">
+                  <label for="cm-subject" class="form-label fw-semibold">Subject</label>
+                  <input type="text" id="cm-subject" class="form-control" placeholder="e.g. Weekly harvest availability" required>
+                </div>
+                <div class="mb-3">
+                  <label for="cm-message" class="form-label fw-semibold">Your Message</label>
+                  <textarea id="cm-message" class="form-control" rows="4" placeholder="Ask about harvest freshness, custom quantities, or farm pickup..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Send Direct Message</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <div class="card mb-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <h3 class="mb-0" style="font-size:1.15rem;">My Conversations with Farmers</h3>
+                <button type="button" class="btn btn-secondary btn-sm" id="refresh-cust-msgs-btn">Refresh</button>
+              </div>
+            </div>
+            <div id="customer-messages-list">
+              <div class="card"><p class="text-muted mb-0">Loading your conversations...</p></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/messages.js"></script>
+</body>
+</html>

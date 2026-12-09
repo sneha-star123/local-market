@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Registration - Local Farmer Market</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="auth-page">
+  <div id="toast-container"></div>
+  <header class="auth-topbar">
+    <a href="/index.html" class="brand-logo" style="display:flex;align-items:center;gap:10px;font-weight:800;">
+      <img src="/images/logo.png" alt="Logo" style="width:38px;height:38px;border-radius:50%;">
+      <span>Local Farmer Market</span>
+    </a>
+    <a href="/index.html" class="btn btn-secondary btn-sm">← Back to Home</a>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card wide">
+      <div class="auth-header">
+        <span class="auth-role-pill">Grow With Us</span>
+        <h1>Farmer Registration</h1>
+        <p>Register your local farm to sell fresh agricultural products directly to customers.</p>
+      </div>
+      <div id="auth-alert"></div>
+      <form id="farmer-register-form">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" class="form-control" placeholder="+1-555-0123" required>
+          </div>
+          <div class="form-group">
+            <label for="farm_name">Farm Name</label>
+            <input type="text" id="farm_name" class="form-control" placeholder="Green Meadow Farm" required>
+          </div>
+          <div class="form-group">
+            <label for="farm_location">Farm Location / County</label>
+            <input type="text" id="farm_location" class="form-control" placeholder="Meadowville County" required>
+          </div>
+          <div class="form-group">
+            <label for="farm_size">Farm Size</label>
+            <input type="text" id="farm_size" class="form-control" placeholder="e.g. 15 Acres">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="farming_type">Farming Practice</label>
+            <select id="farming_type" class="form-control">
+              <option value="Certified Organic">Certified Organic</option>
+              <option value="Natural / Chemical-Free">Natural / Chemical-Free</option>
+              <option value="Traditional">Traditional</option>
+              <option value="Regenerative Agriculture">Regenerative Agriculture</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="address">Farm Street Address</label>
+            <input type="text" id="address" class="form-control" placeholder="45 Orchard Lane">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bio">About Your Farm</label>
+          <textarea id="bio" class="form-control" placeholder="Tell customers about your crops and farming practices..."></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" class="form-control" required>
+            <div class="strength-bar"><div class="strength-bar-fill" id="pw-strength-fill"></div></div>
+            <p class="password-hint">Min 8 chars with uppercase, lowercase, number, and symbol.</p>
+          </div>
+          <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" class="form-control" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Submit Farmer Registration</button>
+      </form>
+      <div class="auth-footer-links">
+        <span>Already registered? <a href="/pages/auth/farmer-login.html">Farmer Login</a></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

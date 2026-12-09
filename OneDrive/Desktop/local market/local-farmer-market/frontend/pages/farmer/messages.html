@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Inquiries - Farmer Portal</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/farmer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="farmer-messages">
+  <div id="toast-container"></div>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-brand"><img src="/images/logo.png" alt="Logo"><div class="sidebar-brand-text"><strong>Local Farmer Market</strong><span>Farmer Portal</span></div></div>
+      <nav class="sidebar-nav">
+        <a href="/pages/farmer/dashboard.html">🏡 Dashboard</a>
+        <a href="/pages/farmer/add-product.html">➕ Add Product &amp; AI</a>
+        <a href="/pages/farmer/my-products.html">🌾 My Products</a>
+        <a href="/pages/farmer/orders.html">📦 Customer Orders</a>
+        <a href="/pages/farmer/messages.html" class="active">💬 Customer Messages</a>
+        <a href="/pages/farmer/sales.html">💰 Sales &amp; AI Demand</a>
+        <a href="/pages/price-comparison.html">📊 Price Comparison</a>
+        <a href="/pages/farmer/profile.html">👤 Farmer Profile</a>
+      </nav>
+      <div class="sidebar-footer"><button type="button" data-logout-btn style="width:100%;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;border:none;cursor:pointer;font-weight:600;">🚪 Logout</button></div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle-btn">☰</button><h2>Direct Customer Messages</h2></div>
+        <div class="topbar-right">
+          <a href="/index.html" class="btn btn-secondary btn-sm">View Site</a>
+          <div class="user-chip" id="topbar-user-name">Farmer</div>
+        </div>
+      </header>
+      <main class="dashboard-content">
+        <div id="farmer-approval-banner"></div>
+        <div class="card mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h3 class="mb-1" style="font-size:1.15rem;">Direct Farmer-to-Customer Inbox</h3>
+              <p class="text-muted mb-0 small">Respond directly to customer questions about harvest schedules, bulk quantities, and farm pickup.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="refresh-farmer-msgs-btn">Refresh Inbox</button>
+          </div>
+        </div>
+        <div id="farmer-messages-list">
+          <div class="card"><p class="text-muted mb-0">Loading messages...</p></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/messages.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Local Farmer Market</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="customer-cart">
+  <div id="toast-container"></div>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-brand"><img src="/images/logo.png" alt="Logo"><div class="sidebar-brand-text"><strong>Local Farmer Market</strong><span>Customer Portal</span></div></div>
+      <nav class="sidebar-nav">
+        <a href="/pages/customer/dashboard.html">🏠 Dashboard</a>
+        <a href="/pages/customer/marketplace.html">🌿 Marketplace</a>
+        <a href="/pages/price-comparison.html">📊 Price Insights</a>
+        <a href="/pages/customer/cart.html" class="active">🛒 Shopping Cart</a>
+        <a href="/pages/customer/orders.html">📦 My Orders</a>
+        <a href="/pages/customer/tracking.html">🚚 Order Tracking</a>
+        <a href="/pages/customer/messages.html">💬 Farmer Messages</a>
+        <a href="/pages/customer/profile.html">👤 My Profile</a>
+      </nav>
+      <div class="sidebar-footer"><button type="button" data-logout-btn style="width:100%;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;border:none;cursor:pointer;font-weight:600;">🚪 Logout</button></div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle-btn">☰</button><h2>Shopping Cart &amp; Checkout</h2></div>
+        <div class="topbar-right">
+          <a href="/pages/customer/marketplace.html" class="btn btn-secondary btn-sm">+ Continue Shopping</a>
+          <div class="user-chip" id="topbar-user-name">Customer</div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div id="cart-alert"></div>
+        <div class="cart-layout">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Cart Items</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Remove</th></tr></thead>
+                <tbody id="cart-items-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Order Summary &amp; Checkout</h3>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span>Subtotal</span><strong id="cart-subtotal">$0.00</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+              <span>Delivery Fee</span><strong id="cart-delivery-fee">$0.00</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:2px solid var(--border);font-size:1.2rem;margin-bottom:20px;">
+              <strong>Total</strong><strong id="cart-total" style="color:var(--primary-dark);">$0.00</strong>
+            </div>
+
+            <form id="checkout-form">
+              <div class="form-group">
+                <label for="co-address">Delivery Address</label>
+                <textarea id="co-address" class="form-control" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="co-phone">Contact Phone</label>
+                <input type="text" id="co-phone" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="co-payment">Payment Method</label>
+                <select id="co-payment" class="form-control">
+                  <option value="Cash on Delivery">Cash on Delivery</option>
+                  <option value="UPI / Online Transfer">UPI / Online Transfer</option>
+                  <option value="Card on Delivery">Card on Delivery</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="co-notes">Order Notes (Optional)</label>
+                <input type="text" id="co-notes" class="form-control" placeholder="Leave at porch, fresh ripeness preferred...">
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" id="place-order-btn" style="width:100%;">Place Order</button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

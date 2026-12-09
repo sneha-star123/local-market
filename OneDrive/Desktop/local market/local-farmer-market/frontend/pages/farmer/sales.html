@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales &amp; AI Demand - Farmer Portal</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/farmer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="farmer-sales">
+  <div id="toast-container"></div>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-brand"><img src="/images/logo.png" alt="Logo"><div class="sidebar-brand-text"><strong>Local Farmer Market</strong><span>Farmer Portal</span></div></div>
+      <nav class="sidebar-nav">
+        <a href="/pages/farmer/dashboard.html">🏡 Dashboard</a>
+        <a href="/pages/farmer/add-product.html">➕ Add Product &amp; AI</a>
+        <a href="/pages/farmer/my-products.html">🌾 My Products</a>
+        <a href="/pages/farmer/orders.html">📦 Customer Orders</a>
+        <a href="/pages/farmer/messages.html">💬 Customer Messages</a>
+        <a href="/pages/farmer/sales.html" class="active">💰 Sales &amp; AI Demand</a>
+        <a href="/pages/farmer/profile.html">👤 Farmer Profile</a>
+      </nav>
+      <div class="sidebar-footer"><button type="button" data-logout-btn style="width:100%;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;border:none;cursor:pointer;font-weight:600;">🚪 Logout</button></div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle-btn">☰</button><h2>Sales Information &amp; AI Forecasting</h2></div>
+        <div class="topbar-right"><div class="user-chip" id="topbar-user-name">Farmer</div></div>
+      </header>
+      <main class="dashboard-content">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <p class="text-muted mb-0">Track farm revenue, export sales reports, and compare current vs. AI-predicted crop prices.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="export-farmer-sales-csv">⬇️ Export Sales CSV</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Total Sales Revenue</div><div class="stat-value" id="sales-total-revenue">-</div></div>
+          <div class="stat-card info"><div class="stat-label">Total Units Sold</div><div class="stat-value" id="sales-total-units">-</div></div>
+          <div class="stat-card accent"><div class="stat-label">Orders Fulfilled</div><div class="stat-value" id="sales-total-orders">-</div></div>
+        </div>
+
+        <div class="dashboard-grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Product Sales Breakdown</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Product</th><th>Units Sold</th><th>Orders</th><th>Revenue</th></tr></thead>
+                <tbody id="sales-by-product-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ai-panel">
+            <h3>🤖 Gemini AI Price &amp; Demand Center</h3>
+            <p class="text-muted" style="margin:6px 0 14px;">Forecast crop demand and optimal pricing based on historical sales.</p>
+            <form id="sales-ai-form">
+              <div class="form-group"><label for="sai-product">Product Name</label><input type="text" id="sai-product" class="form-control" placeholder="Heirloom Vine Tomatoes" required></div>
+              <div class="form-grid-2">
+                <div class="form-group"><label for="sai-category">Category</label>
+                  <select id="sai-category" class="form-control">
+                    <option>Fresh Vegetables</option>
+                    <option>Fresh Fruits</option>
+                    <option>Grains</option>
+                    <option>Pulses</option>
+                    <option>Organic Products</option>
+                    <option>Other Agricultural Products</option>
+                  </select>
+                </div>
+                <div class="form-group"><label for="sai-season">Season</label><input type="text" id="sai-season" class="form-control" value="Peak Harvest Season"></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">Run AI Demand Forecast</button>
+                <button type="button" class="btn btn-secondary" id="sai-price-btn">Run AI Price Prediction</button>
+              </div>
+            </form>
+            <div id="sai-output" class="ai-result-box" style="display:none;"></div>
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <div class="card-title">
+            <span>📊 Current vs. AI-Predicted Crop Price Comparison</span>
+            <a href="/pages/price-comparison.html" class="btn btn-secondary btn-sm">Open Full Price Insights</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Crop</th><th>Current Price</th><th>AI Predicted</th><th>Variance</th><th>Market Status</th></tr></thead>
+              <tbody id="farmer-price-comparison-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/predictions.js"></script>
+  <script src="/js/farmer.js"></script>
+</body>
+</html>

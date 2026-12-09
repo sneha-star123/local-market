@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Approvals - Admin Panel</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page="admin-approvals">
+  <div id="toast-container"></div>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-brand"><img src="/images/logo.png" alt="Logo"><div class="sidebar-brand-text"><strong>Local Farmer Market</strong><span>Admin Panel</span></div></div>
+      <nav class="sidebar-nav">
+        <a href="/pages/admin/dashboard.html">📊 Dashboard</a>
+        <a href="/pages/admin/approvals.html" class="active">✅ Farmer Approvals</a>
+        <a href="/pages/admin/farmers.html">🌾 Manage Farmers</a>
+        <a href="/pages/admin/customers.html">👥 Manage Customers</a>
+        <a href="/pages/admin/products.html">🥬 Manage Products</a>
+        <a href="/pages/admin/categories.html">🏷️ Manage Categories</a>
+        <a href="/pages/admin/orders.html">📦 Manage Orders</a>
+        <a href="/pages/admin/deliveries.html">🚚 Manage Deliveries</a>
+        <a href="/pages/admin/reports.html">📈 Reports &amp; Analytics</a>
+        <a href="/pages/price-comparison.html">📊 Price Comparison</a>
+        <a href="/pages/admin/profile.html">👤 Admin Profile</a>
+        <a href="/pages/admin/settings.html">⚙️ Settings</a>
+      </nav>
+      <div class="sidebar-footer"><button type="button" data-logout-btn style="width:100%;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;border:none;cursor:pointer;font-weight:600;">🚪 Logout</button></div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle-btn">☰</button><h2>Farmer Approvals</h2></div>
+        <div class="topbar-right"><div class="user-chip" id="topbar-user-name">Admin</div></div>
+      </header>
+      <main class="dashboard-content">
+        <div class="card">
+          <div class="card-title"><span>Pending &amp; Recent Farmer Applications</span></div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Applicant</th><th>Email</th><th>Farm Name</th><th>Location</th><th>Practice</th><th>Status</th><th>Decision</th></tr></thead>
+              <tbody id="approvals-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
